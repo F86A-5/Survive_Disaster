@@ -57,12 +57,8 @@ const FLOOR_H=110,STAIR_W=36,STAIR_H=85;
 
 const BUILDINGS=[
   {x:60,  w:220,winCols:3,winRows:5,winOffX:18,winGapX:56,doorX:110,doorColor:'#5b7fa6',label:'A棟',floors:5},
-  {x:380, w:280,winCols:4,winRows:5,winOffX:18,winGapX:55,doorX:460,doorColor:'#7a6e5f',label:'B棟',floors:6},
-  {x:780, w:180,winCols:2,winRows:4,winOffX:20,winGapX:60,doorX:828,doorColor:'#4e7c59',label:'C棟',floors:4},
-  {x:1060,w:260,winCols:4,winRows:5,winOffX:16,winGapX:50,doorX:1140,doorColor:'#6b5b45',label:'D棟',floors:5},
-  {x:1440,w:200,winCols:3,winRows:4,winOffX:18,winGapX:54,doorX:1498,doorColor:'#5a6e7f',label:'E棟',floors:4},
-  {x:1640,w:360,winCols:5,winRows:6,winOffX:20,winGapX:58,doorX:1700,doorColor:'#3d5a80',label:'F棟',floors:7},
-  {x:2160,w:200,winCols:3,winRows:5,winOffX:18,winGapX:54,doorX:2218,doorColor:'#6b4c4c',label:'G棟',floors:5},
+  {x:1060,w:260,winCols:4,winRows:5,winOffX:16,winGapX:50,doorX:1140,doorColor:'#6b5b45',label:'B棟',floors:5},
+  {x:2160,w:200,winCols:3,winRows:5,winOffX:18,winGapX:54,doorX:2218,doorColor:'#6b4c4c',label:'C棟',floors:5},
 ];
 const STREET_DOORS=BUILDINGS.map((b,i)=>({x:b.doorX,y:GROUND_Y-DOOR_H,w:DOOR_W,h:DOOR_H,color:b.doorColor,label:`${b.label} [E]`,bi:i}));
 
@@ -160,7 +156,7 @@ function handleInteract(){
     for(let i=0;i<STREET_DOORS.length;i++) if(ovlp(pr,STREET_DOORS[i])){enterBuilding(i);return;}
   } else if(scene==='building' && bldgData){
     // Exit door at ground
-    if(ovlp(pr,{x:20,y:bldgData.groundY-DOOR_H,w:DOOR_W,h:DOOR_H})){exitBuilding();return;}
+    if(ovlp(pr,{x:360,y:bldgData.groundY-DOOR_H,w:DOOR_W,h:DOOR_H})){exitBuilding();return;}
     // Roof door
     if(ovlp(pr,{x:360,y:bldgData.roofY-DOOR_H+10,w:DOOR_W,h:DOOR_H})){goToRooftop();return;}
     // Stairs
